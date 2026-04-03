@@ -1167,7 +1167,7 @@
             <span class="marquee-item">Под заказ любой объём<span class="m-dot"></span></span>
             <span class="marquee-item">Качканар<span class="m-dot"></span></span>
             <span class="marquee-item">Собственное производство<span class="m-dot"></span></span>
-            <span class="marquee-item">Доставка по городу<span class="m-dot"></span></span>
+            <span class="marquee-item">Доставка по всей России<span class="m-dot"></span></span>
         </div>
         <div class="marquee-inner" aria-hidden="true">
             <span class="marquee-item">Хвоя 1 сорт<span class="m-dot"></span></span>
@@ -1177,7 +1177,7 @@
             <span class="marquee-item">Под заказ любой объём<span class="m-dot"></span></span>
             <span class="marquee-item">Качканар<span class="m-dot"></span></span>
             <span class="marquee-item">Собственное производство<span class="m-dot"></span></span>
-            <span class="marquee-item">Доставка по городу<span class="m-dot"></span></span>
+            <span class="marquee-item">Доставка по всей России<span class="m-dot"></span></span>
         </div>
     </div>
 </div>
@@ -1233,9 +1233,9 @@
                         <path d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.75a.75.75 0 01-.75-.75V5.25a.75.75 0 01.75-.75h14.25a.75.75 0 01.75.75v3m-18 9h18m-5.25 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.5m-1.5 0h-12"/>
                     </svg>
                 </div>
-                <h3 class="adv-title">Доставка по Качканару</h3>
+                <h3 class="adv-title">Доставка по всей России</h3>
                 <p class="adv-desc">
-                    Привезём на объект. Работаем оперативно, без долгого ожидания.
+                    Доставляем по всей России. Рассчитаем стоимость индивидуально.
                 </p>
                 <div class="adv-number">03</div>
             </div>
@@ -1452,7 +1452,7 @@
                 </div>
 
                 <p class="contact-note">
-                    Принимаем заявки ежедневно. Отвечаем оперативно — уточним наличие, объём и стоимость доставки по Качканару.
+                    Принимаем заявки ежедневно. Отвечаем оперативно — уточним наличие, объём и стоимость доставки.
                 </p>
 
             </div>
@@ -1462,7 +1462,11 @@
                 <div id="formArea">
                     <div class="form-hed">Заявка на материал</div>
                     <div class="form-sub">Оставьте данные — перезвоним в течение часа</div>
-                    <form id="orderForm" novalidate>
+                    <form id="orderForm" action="https://formsubmit.co/kremlevmaksim15@gmail.com" method="POST" novalidate>
+                        <input type="hidden" name="_subject" value="Новая заявка — ЛесКачканар">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_next" value="https://aquavhs.github.io/les-kachkanar/">
                         <div class="f-group">
                             <label class="f-label" for="f-name">Ваше имя</label>
                             <input class="f-input" type="text" id="f-name" name="name" placeholder="Иван" autocomplete="given-name">
@@ -1475,7 +1479,7 @@
                         </div>
                         <div class="f-group">
                             <label class="f-label" for="f-comment">Комментарий</label>
-                            <textarea class="f-textarea" id="f-comment" name="comment" placeholder="Укажите нужные размеры, объём, сроки..."></textarea>
+                            <textarea class="f-textarea" id="f-comment" name="message" placeholder="Укажите нужные размеры, объём, сроки..."></textarea>
                         </div>
                         <button type="submit" class="btn-cta form-submit">
                             Отправить заявку
@@ -1563,10 +1567,9 @@
         }, 600);
     }
 
-    /* ---- Form validation & submit ---- */
+    /* ---- Form validation ---- */
     const form = document.getElementById('orderForm');
     form.addEventListener('submit', (e) => {
-        e.preventDefault();
         let valid = true;
 
         const name = document.getElementById('f-name');
@@ -1592,11 +1595,7 @@
             phoneErr.classList.remove('show');
         }
 
-        if (!valid) return;
-
-        /* Success state */
-        document.getElementById('formArea').style.display = 'none';
-        document.getElementById('formSuccess').classList.add('show');
+        if (!valid) e.preventDefault();
     });
 
     /* Clear error on input */
